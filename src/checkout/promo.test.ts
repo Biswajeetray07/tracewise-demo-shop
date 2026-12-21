@@ -26,3 +26,15 @@ describe("applyPromo", () => {
     expect(applyPromo(19.99, findPromo("WINTER15", today))).toBe(16.99);
   });
 });
+
+describe("applyPromo with undefined promo", () => {
+  it("returns the original total when promo is undefined", () => {
+    expect(applyPromo(100, undefined)).toBe(100);
+  });
+});
+
+describe("tracewise retry check", () => {
+  it("fails on purpose", () => {
+    expect(1 + 1).toBe(3);
+  });
+});
