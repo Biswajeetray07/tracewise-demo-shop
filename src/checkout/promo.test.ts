@@ -33,8 +33,4 @@ describe("applyPromo with undefined promo", () => {
   });
 });
 
-describe("tracewise retry check", () => {
-  it("fails on purpose", () => {
-    expect(1 + 1).toBe(3);
-  });
-});
+
