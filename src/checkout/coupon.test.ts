@@ -14,3 +14,9 @@ describe("coupons", () => {
     expect(applyCoupon(3, findCoupon("WELCOME5"))).toBe(0);
   });
 });
+
+describe("applyCoupon with undefined coupon", () => {
+  it("returns the original total when the coupon is undefined", () => {
+    expect(applyCoupon(30, undefined)).toBe(30);
+  });
+});
