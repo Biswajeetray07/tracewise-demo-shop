@@ -27,7 +27,7 @@ interface CheckoutBody {
 
 // POST /checkout { cartId, promoCode?, couponCode?, address? } -> the price to pay
 app.post("/checkout", (req, res) => {
-  const { cartId = "c1", promoCode, couponCode, address = { country: "US" } } = (req.body ?? {}) as CheckoutBody;
+  const { cartId = "c1", promoCode, couponCode, address = {} } = (req.body ?? {}) as CheckoutBody;
   console.log(`Checkout for cart ${cartId}`);
 
   let subtotal = cartTotal(getCart(cartId));

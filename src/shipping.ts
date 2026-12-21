@@ -12,6 +12,7 @@ const RATES: Record<string, number> = { US: 5, CA: 8, GB: 9, IN: 4 };
 export const INTERNATIONAL = 15;
 
 export function shippingCost(address: Address): number {
+  if (!address) return INTERNATIONAL;
   const country = address.country!.toUpperCase();
   return RATES[country] ?? INTERNATIONAL;
 }

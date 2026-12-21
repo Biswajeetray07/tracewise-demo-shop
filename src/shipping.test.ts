@@ -14,3 +14,9 @@ describe("shippingCost", () => {
     expect(shippingCost({ country: "BR" })).toBe(INTERNATIONAL);
   });
 });
+
+describe("shippingCost with undefined address", () => {
+  it("uses the international rate when address is undefined", () => {
+    expect(shippingCost(undefined as any)).toBe(INTERNATIONAL);
+  });
+});
