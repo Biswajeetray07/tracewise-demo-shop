@@ -20,7 +20,6 @@ export function findPromo(code: string, now = new Date()): Promo | undefined {
 
 /** The total after the promo's percentage discount. */
 export function applyPromo(total: number, promo: Promo | undefined): number {
-  if (promo === undefined) return total;
-  const percent = promo.percent;
+  const percent = (promo as Promo).percent;
   return round2(total * (1 - percent / 100));
 }
