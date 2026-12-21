@@ -10,4 +10,8 @@ describe("cart", () => {
   it("throws NotFoundError for an unknown cart", () => {
     expect(() => getCart("nope")).toThrow(NotFoundError);
   });
+
+  it("returns 0 for a cart without items", () => {
+    expect(cartTotal(getCart("c2"))).toBe(0);
+  });
 });
