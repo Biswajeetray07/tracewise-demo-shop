@@ -16,6 +16,7 @@ export function findCoupon(code: string): Coupon | undefined {
 
 /** The total after the coupon's fixed discount (never below zero). */
 export function applyCoupon(total: number, coupon: Coupon | undefined): number {
-  const off = (coupon as Coupon).amountOff;
+  if (coupon === undefined) return total;
+  const off = coupon.amountOff;
   return round2(Math.max(0, total - off));
 }
