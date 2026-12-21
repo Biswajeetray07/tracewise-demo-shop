@@ -38,5 +38,6 @@ export function getCart(id: string): Cart {
 
 /** Sum of price x quantity of all items. */
 export function cartTotal(cart: Cart): number {
-  return round2(cart.items!.reduce((sum, item) => sum + item.price * item.quantity, 0));
+  if (!cart.items || cart.items.length === 0) return 0;
+  return round2(cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0));
 }

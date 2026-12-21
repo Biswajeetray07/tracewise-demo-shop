@@ -11,3 +11,9 @@ describe("cart", () => {
     expect(() => getCart("nope")).toThrow(NotFoundError);
   });
 });
+
+describe("cart without items", () => {
+  it("returns 0 for a cart without items", () => {
+    expect(cartTotal(getCart("c2"))).toBe(0);
+  });
+});
