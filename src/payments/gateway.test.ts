@@ -1,4 +1,4 @@
-import { refundedAmount } from "./gateway";
+import { refundedAmount } from "./gateway.js";
 
 describe("refundedAmount", () => {
   it("extracts the correct amount from a valid gateway reply", () => {
