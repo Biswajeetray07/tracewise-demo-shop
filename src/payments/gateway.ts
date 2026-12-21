@@ -16,6 +16,6 @@ export async function callGateway(_route: "/refunds", body: { orderId: string; a
 
 /** The refunded amount, read from the gateway's reply body. */
 export function refundedAmount(raw: string): number {
-  const reply = JSON.parse(raw);
-  return reply.data.amount;
+  const reply: GatewayReply = JSON.parse(raw);
+  return reply.result.amount;
 }
